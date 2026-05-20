@@ -42,6 +42,7 @@ class TokenBucket:
             self.tokens -= 1
             return True
         return False
+
 위 코드는 Token Bucket 방식의 Rate Limiter입니다.
 요청이 들어올 때마다 토큰이 있는지 확인하고, 토큰이 있으면 요청을 허용합니다.
 토큰이 없으면 요청을 거부하고 429 Rate limit exceeded를 반환합니다.
@@ -61,8 +62,10 @@ async def operate(
         IDEMPOTENCY_STORE[x_idempotency_key] = response
 
     return response
+
 /operate 엔드포인트는 두 숫자와 연산자를 받아 계산 결과를 반환합니다.
 또한 X-Idempotency-Key 헤더를 사용하여 같은 요청이 중복 처리되지 않도록 했습니다.
+
 2. 실행 방법
 가상환경 생성 및 실행
 python3 -m venv .venv
@@ -70,14 +73,19 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 서버 실행
 python -m uvicorn app.main:app --reload
+
 서버가 실행되면 다음 주소에서 API 문서를 확인할 수 있습니다.
+
 http://127.0.0.1:8000/docs
 3. 실행 결과 - Rate Limit
 
 Rate Limit 설정은 다음과 같습니다.
+
 5 requests / 10 seconds / client
+
 즉, 같은 클라이언트가 짧은 시간 안에 5번까지는 요청할 수 있고,
 6번째 요청부터는 429 에러가 발생합니다.
+
 테스트 명령어
 for i in {1..6}; do
   curl -i -X POST "http://127.0.0.1:8000/operate" \
@@ -87,22 +95,6 @@ for i in {1..6}; do
 done
 실행 결과 예시
 HTTP/1.1 200 OK
-{"a":1.0,"b":1.0,"op":"add","result":2.0}
-
-HTTP/1.1 200 OK
-{"a":1.0,"b":1.0,"op":"add","result":2.0}
-
-HTTP/1.1 200 OK
-{"a":1.0,"b":1.0,"op":"add","result":2.0}
-
-HTTP/1.1 200 OK
-{"a":1.0,"b":1.0,"op":"add","result":2.0}
-
-HTTP/1.1 200 OK
-{"a":1.0,"b":1.0,"op":"add","result":2.0}
-
-HTTP/1.1 429 Too Many Requests
-{"detail":"Rate limit exceeded"}HTTP/1.1 200 OK
 {"a":1.0,"b":1.0,"op":"add","result":2.0}
 
 HTTP/1.1 200 OK
