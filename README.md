@@ -259,12 +259,12 @@ curl -X POST "http://127.0.0.1:8000/retry-demo" \
 }
 ```
 ## 8. Definition of Done
- Rate Limiter 구현
- Token Bucket 알고리즘 사용
- POST API 엔드포인트 구현
- Rate Limit 실행 결과 문서화
- 선택한 알고리즘 설명
- 아키텍처 설명
- 테스트 방법 작성
- pytest 테스트 코드 작성
- GitHub Repository에 배포
+ #### Rate Limiter 구현
+ #### Token Bucket 알고리즘 사용
+ #### POST API 엔드포인트 구현
+ #### Rate Limit 실행 결과 문서화
+ #### 선택한 알고리즘 설명
+ #### 아키텍처 설명
+ #### 테스트 방법 작성
+ #### pytest 테스트 코드 작성
+ #### GitHub Repository에 배포
